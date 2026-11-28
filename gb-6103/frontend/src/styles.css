@@ -61,10 +61,11 @@ summary { cursor: pointer; color: var(--accent); }
 .rail { display: flex; flex-direction: column; gap: 1.25rem; background: var(--rail); color: var(--rail-ink); padding: 2rem 1.3rem; }
 .brand { color: inherit; font: 700 1.45rem/1.25 var(--title-font); text-decoration: none; text-wrap: balance; }
 .rail-direction { font-size: .87rem; opacity: .88; }
+.rail-source { font-size: .8rem; opacity: .82; margin-top: auto; }
 nav { display: grid; gap: .45rem; }
 nav a { display: block; color: inherit; text-decoration: none; padding: .62rem .6rem; border-inline-start: .22rem solid transparent; }
 nav a[aria-current=page], nav a:hover { background: var(--rail-highlight); border-inline-start-color: currentColor; }
-.rail-user { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem; font-size: .83rem; margin-top: auto; align-items: center; }
+.rail-user { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem; font-size: .83rem; align-items: center; }
 .quiet { color: inherit; background: transparent; border-color: currentColor; padding: .35rem .55rem; }
 .workspace { padding: clamp(1.1rem, 3.7vw, 3.8rem); min-width: 0; }
 .page { display: grid; gap: 1.1rem; max-width: 94rem; margin-inline: auto; animation: appear .28s cubic-bezier(.17,.84,.44,1); min-width: 0; }

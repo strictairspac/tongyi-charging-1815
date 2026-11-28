@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import text
 
+from src.config import read_router
 from src.config.resources import cache, engine
 from src.controllers.access import identity
 from src.domain.scenario import CONFIG
@@ -20,6 +21,11 @@ def health():
 @router.get("/workbench")
 def workbench():
     return {**CONFIG, "engine": "PostgreSQL 16" if engine.dialect.name == "postgresql" else "MySQL 8.0"}
+
+
+@router.get("/read-path", dependencies=[Depends(identity)])
+def read_path():
+    return read_router.status()
 
 
 @router.get("/audit", dependencies=[Depends(identity)])

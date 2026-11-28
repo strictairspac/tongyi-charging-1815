@@ -8,11 +8,16 @@ from src.models.cases import cases
 from .audit import record
 
 
+def find(db, case_id):
+    row = db.execute(select(cases).where(cases.c.id == case_id)).mappings().first()
+    return dict(row) if row else None
+
+
 def get(db, case_id):
-    entry = db.execute(select(cases).where(cases.c.id == case_id)).mappings().first()
+    entry = find(db, case_id)
     if entry is None:
         raise HTTPException(404, "资料不存在")
-    return dict(entry)
+    return entry
 
 
 def list_entries(db):
